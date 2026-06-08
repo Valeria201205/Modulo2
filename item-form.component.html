@@ -1,0 +1,26 @@
+<form [formGroup]="form">
+  <div>
+    <label>Nombre:</label>
+    <!-- Requisito 5: input type text vinculado al formGroup -->
+    <input type="text" formControlName="name" />
+
+    <!-- Requisito 8: ngIf + hasError para mensajes de error -->
+    <span *ngIf="form.get('name')?.hasError('required') && form.get('name')?.touched">
+      El nombre es requerido.
+    </span>
+    <span *ngIf="form.get('name')?.hasError('minLengthCustom') && form.get('name')?.touched">
+      El nombre debe tener al menos 3 caracteres.
+    </span>
+  </div>
+
+  <div>
+    <label>Descripción:</label>
+    <!-- Requisito 5: segundo input type text vinculado -->
+    <input type="text" formControlName="description" />
+    <span *ngIf="form.get('description')?.hasError('required') && form.get('description')?.touched">
+      La descripción es requerida.
+    </span>
+  </div>
+
+  <button (click)="enviar()">Agregar Item</button>
+</form>

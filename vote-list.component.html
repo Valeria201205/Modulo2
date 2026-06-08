@@ -1,0 +1,10 @@
+<h2>Votaciones</h2>
+<p *ngIf="(items$ | async)?.length === 0">No hay items. Agrega uno en la sección Items.</p>
+
+<!-- Requisito 10: cada elemento tiene su propio contador de votos -->
+<div *ngFor="let item of items$ | async">
+  <strong>{{ item.name }}</strong>
+  <button (click)="votar(item.id, 'up')">👍</button>
+  <span>{{ (votes$ | async)?.[item.id] || 0 }}</span>
+  <button (click)="votar(item.id, 'down')">👎</button>
+</div>
